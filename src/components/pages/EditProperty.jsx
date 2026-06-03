@@ -182,7 +182,7 @@ function EditProperty() {
                             className={`${inputCls} h-auto py-3 resize-none`} />
                     </Field>
 
-                    <div className="grid grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <Field label="Property Type" error={errors.propertyType}>
                             <select name="propertyType" value={form.propertyType} onChange={handleChange}
                                 className={`${inputCls} cursor-pointer`}>
@@ -213,7 +213,7 @@ function EditProperty() {
                         </div>
                     </Field>
 
-                    <div className="grid grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <Field label="City" error={errors.city}>
                             <input name="city" value={form.location.city} onChange={handleLocationChange}
                                 placeholder="Chennai" className={inputCls} />

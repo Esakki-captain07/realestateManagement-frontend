@@ -211,7 +211,7 @@ function MyListings() {
                 </div>
 
                 {items?.length > 0 && (
-                    <div className="grid grid-cols-3 gap-4 mb-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                         {[
                             { label: "Total Properties", value: pagination?.total ?? items.length, color: "text-gray-900" },
                             { label: "For Sale", value: totalSale, color: "text-blue-600" },
@@ -225,7 +225,7 @@ function MyListings() {
                     </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 mb-4">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mb-4">
                     <div className="flex items-center gap-2 flex-1 min-w-[200px] border border-gray-200 bg-white rounded-xl px-3 py-2">
                         <Search size={14} className="text-gray-400 flex-shrink-0" />
                         <input
@@ -240,7 +240,7 @@ function MyListings() {
                     <select
                         value={propertyType}
                         onChange={e => handleFilter(setPropertyType)(e.target.value)}
-                        className="border border-gray-200 bg-white rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
+                        className="w-full sm:w-auto border border-gray-200 bg-white rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
                     >
                         <option value="">All Types</option>
                         <option value="apartment">Apartment</option>
@@ -252,7 +252,7 @@ function MyListings() {
                     <select
                         value={propertyMethod}
                         onChange={e => handleFilter(setPropertyMethod)(e.target.value)}
-                        className="border border-gray-200 bg-white rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
+                        className="w-full sm:w-auto border border-gray-200 bg-white rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
                     >
                         <option value="">All</option>
                         <option value="sale">For Sale</option>
@@ -270,18 +270,19 @@ function MyListings() {
                     )}
                 </div>
 
-                <div className="bg-white rounded-2xl border border-gray-100 overflow-visible">
-                    <table className="w-full text-sm">
-                        <thead>
-                            <tr className="border-b border-gray-100">
-                                <th className="text-left text-xs font-medium text-gray-400 px-5 py-3.5">Property</th>
-                                <th className="text-left text-xs font-medium text-gray-400 px-5 py-3.5">Location</th>
-                                <th className="text-left text-xs font-medium text-gray-400 px-5 py-3.5">Type</th>
-                                <SortTh label="Price" field="price" sortBy={sortBy} order={order} onSort={handleSort} />
-                                <SortTh label="Date" field="createdAt" sortBy={sortBy} order={order} onSort={handleSort} />
-                                <th className="px-5 py-3.5" />
-                            </tr>
-                        </thead>
+                <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+                    <div className="overflow-x-auto w-full">
+                        <table className="w-full text-sm min-w-[700px]">
+                            <thead>
+                                <tr className="border-b border-gray-100">
+                                    <th className="text-left text-xs font-medium text-gray-400 px-5 py-3.5">Property</th>
+                                    <th className="text-left text-xs font-medium text-gray-400 px-5 py-3.5">Location</th>
+                                    <th className="text-left text-xs font-medium text-gray-400 px-5 py-3.5">Type</th>
+                                    <SortTh label="Price" field="price" sortBy={sortBy} order={order} onSort={handleSort} />
+                                    <SortTh label="Date" field="createdAt" sortBy={sortBy} order={order} onSort={handleSort} />
+                                    <th className="px-5 py-3.5" />
+                                </tr>
+                            </thead>
 
                         <tbody className="divide-y divide-gray-50">
                             {loading ? (
@@ -344,11 +345,12 @@ function MyListings() {
                             )}
                         </tbody>
                     </table>
+                </div>
 
                     {pagination && (
-                        <div className="flex items-center justify-between px-5 py-4 border-t border-gray-100">
-                            <div className="flex items-center gap-2">
-                                <span className="text-xs text-gray-400">Rows per page</span>
+                        <div className="flex flex-col sm:flex-row items-center justify-between px-5 py-4 border-t border-gray-100 gap-3">
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-xs text-gray-400 hidden sm:inline">Rows per page</span>
                                 <select
                                     value={limit}
                                     onChange={e => { setLimit(Number(e.target.value)); setPage(1) }}

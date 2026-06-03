@@ -20,9 +20,9 @@ function isRecent(createdAt) {
 
 function PropertyCard({ property, saved, onToggleSave }) {
     return (
-        <div className="flex gap-4 bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-md transition-shadow duration-200">
+        <div className="flex flex-col sm:flex-row gap-4 bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-md transition-shadow duration-200">
 
-            <div className="relative flex-shrink-0">
+            <div className="relative flex-shrink-0 w-full sm:w-44 h-48 sm:h-36">
                 <img
                     src={
                         property.images?.[0]
@@ -35,7 +35,7 @@ function PropertyCard({ property, saved, onToggleSave }) {
                     alt={property.title}
 
                     className="
-        w-44 h-36
+        w-full h-full
         object-cover
         rounded-xl
     "
@@ -91,6 +91,7 @@ function PropertyCard({ property, saved, onToggleSave }) {
 }
 
 function Filters({ filters, onChange, onClear }) {
+    const [isOpen, setIsOpen] = useState(false)
     return (
         <div className="sticky top-24 bg-white border border-gray-100 rounded-2xl p-5 space-y-5">
 
@@ -99,68 +100,75 @@ function Filters({ filters, onChange, onClear }) {
                     <SlidersHorizontal size={14} className="text-gray-700" strokeWidth={1.75} />
                     <p className="text-sm font-semibold text-gray-900">Filters</p>
                 </div>
-                <button onClick={onClear} className="text-xs text-gray-400 hover:text-gray-700 transition-colors">
-                    Clear all
-                </button>
-            </div>
-
-            <div>
-                <p className="text-xs font-medium text-gray-500 mb-2">Property Type</p>
-                <div className="space-y-2">
-                    {["apartment", "house", "land", "commercial"].map(type => (
-                        <label key={type} className="flex items-center gap-2.5 cursor-pointer">
-                            <input
-                                type="checkbox"
-                                checked={filters.propertyType.includes(type)}
-                                onChange={() => {
-                                    const updated = filters.propertyType.includes(type)
-                                        ? filters.propertyType.filter(t => t !== type)
-                                        : [...filters.propertyType, type]
-                                    onChange("propertyType", updated)
-                                }}
-                                className="w-4 h-4 rounded accent-blue-600"
-                            />
-                            <span className="text-sm text-gray-600 capitalize">{type}</span>
-                        </label>
-                    ))}
+                <div className="flex items-center gap-3">
+                    <button onClick={onClear} className="text-xs text-gray-400 hover:text-gray-700 transition-colors">
+                        Clear all
+                    </button>
+                    <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-xs text-blue-600 font-medium">
+                        {isOpen ? "Hide" : "Show"}
+                    </button>
                 </div>
             </div>
 
-            <div>
-                <p className="text-xs font-medium text-gray-500 mb-2">Listed For</p>
-                <div className="flex gap-2">
-                    {["sale", "rent", "lease"].map(method => (
-                        <button
-                            key={method}
-                            onClick={() => onChange("propertyMethod", filters.propertyMethod === method ? "" : method)}
-                            className={`flex-1 py-1.5 rounded-lg text-xs font-medium border capitalize transition-colors
-                                ${filters.propertyMethod === method
-                                    ? "bg-blue-600 text-white border-blue-600"
-                                    : "text-gray-600 border-gray-200 hover:border-blue-400"
-                                }`}
-                        >
-                            {method}
-                        </button>
-                    ))}
+            <div className={`${isOpen ? "block" : "hidden"} lg:block space-y-5`}>
+                <div>
+                    <p className="text-xs font-medium text-gray-500 mb-2">Property Type</p>
+                    <div className="space-y-2">
+                        {["apartment", "house", "land", "commercial"].map(type => (
+                            <label key={type} className="flex items-center gap-2.5 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={filters.propertyType.includes(type)}
+                                    onChange={() => {
+                                        const updated = filters.propertyType.includes(type)
+                                            ? filters.propertyType.filter(t => t !== type)
+                                            : [...filters.propertyType, type]
+                                        onChange("propertyType", updated)
+                                    }}
+                                    className="w-4 h-4 rounded accent-blue-600"
+                                />
+                                <span className="text-sm text-gray-600 capitalize">{type}</span>
+                            </label>
+                        ))}
+                    </div>
                 </div>
-            </div>
 
-            <div>
-                <p className="text-xs font-medium text-gray-500 mb-2">City</p>
-                <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2">
-                    <MapPin size={12} className="text-gray-400 flex-shrink-0" />
-                    <input
-                        type="text"
-                        placeholder="e.g. Chennai"
-                        value={filters.city}
-                        onChange={e => onChange("city", e.target.value)}
-                        className="w-full text-sm outline-none text-gray-700 placeholder:text-gray-400"
-                    />
-                    {filters.city && (
-                        <button onClick={() => onChange("city", "")}>
-                            <X size={12} className="text-gray-400 hover:text-gray-700" />
-                        </button>
-                    )}
+                <div>
+                    <p className="text-xs font-medium text-gray-500 mb-2">Listed For</p>
+                    <div className="flex gap-2">
+                        {["sale", "rent", "lease"].map(method => (
+                            <button
+                                key={method}
+                                onClick={() => onChange("propertyMethod", filters.propertyMethod === method ? "" : method)}
+                                className={`flex-1 py-1.5 rounded-lg text-xs font-medium border capitalize transition-colors
+                                    ${filters.propertyMethod === method
+                                        ? "bg-blue-600 text-white border-blue-600"
+                                        : "text-gray-600 border-gray-200 hover:border-blue-400"
+                                    }`}
+                            >
+                                {method}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                <div>
+                    <p className="text-xs font-medium text-gray-500 mb-2">City</p>
+                    <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2">
+                        <MapPin size={12} className="text-gray-400 flex-shrink-0" />
+                        <input
+                            type="text"
+                            placeholder="e.g. Chennai"
+                            value={filters.city}
+                            onChange={e => onChange("city", e.target.value)}
+                            className="w-full text-sm outline-none text-gray-700 placeholder:text-gray-400"
+                        />
+                        {filters.city && (
+                            <button onClick={() => onChange("city", "")}>
+                                <X size={12} className="text-gray-400 hover:text-gray-700" />
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
 
@@ -235,7 +243,7 @@ function Properties() {
             <div className="max-w-7xl mx-auto px-6 py-8">
 
                 {/* Search bar */}
-                <div className="bg-white rounded-2xl border border-gray-100 p-4 mb-6 flex flex-wrap gap-3">
+                <div className="bg-white rounded-2xl border border-gray-100 p-4 mb-6 flex flex-col sm:flex-row flex-wrap gap-3">
                     <div className="flex items-center gap-2 flex-1 min-w-[180px] border border-gray-200 rounded-xl px-3 py-2">
                         <Search size={14} className="text-gray-400 flex-shrink-0" />
                         <input
@@ -251,7 +259,7 @@ function Properties() {
                     <select
                         value={filters.propertyType[0] || ""}
                         onChange={e => handleFilterChange("propertyType", e.target.value ? [e.target.value] : [])}
-                        className="border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
+                        className="w-full sm:w-auto border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
                     >
                         <option value="">All Types</option>
                         <option value="apartment">Apartment</option>
@@ -263,7 +271,7 @@ function Properties() {
                     <select
                         value={filters.propertyMethod}
                         onChange={e => handleFilterChange("propertyMethod", e.target.value)}
-                        className="border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
+                        className="w-full sm:w-auto border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none cursor-pointer"
                     >
                         <option value="">Buy / Rent</option>
                         <option value="sale">Sale</option>
@@ -273,19 +281,19 @@ function Properties() {
 
                     <button
                         onClick={handleSearch}
-                        className="flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
+                        className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
                     >
                         <Search size={14} /> Search
                     </button>
                 </div>
 
-                <div className="grid grid-cols-12 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                    <div className="col-span-3">
+                    <div className="col-span-1 lg:col-span-3">
                         <Filters filters={filters} onChange={handleFilterChange} onClear={clearFilters} />
                     </div>
 
-                    <div className="col-span-6">
+                    <div className="col-span-1 lg:col-span-6">
 
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-base font-semibold text-gray-900">Properties</h2>
@@ -355,11 +363,11 @@ function Properties() {
 
                         {/* Pagination */}
                         {pagination && pagination.totalPages > 1 && (
-                            <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-200">
+                            <div className="flex flex-col sm:flex-row items-center justify-between mt-6 pt-4 border-t border-gray-200 gap-3">
                                 <p className="text-xs text-gray-400">
                                     Page {pagination.page} of {pagination.totalPages}
                                 </p>
-                                <div className="flex items-center gap-1">
+                                <div className="flex items-center gap-1 flex-wrap justify-center">
                                     <button
                                         onClick={() => setPage(p => p - 1)}
                                         disabled={page === 1}
@@ -396,7 +404,7 @@ function Properties() {
                     </div>
 
                     {/* Recommended */}
-                    <div className="col-span-3">
+                    <div className="col-span-1 lg:col-span-3">
                         <div className="sticky top-24 bg-white border border-gray-100 rounded-2xl p-5">
                             <h2 className="text-sm font-semibold text-gray-900 mb-4">Recommended</h2>
                             <div className="space-y-4">

@@ -5,7 +5,8 @@ import { Heart, ChevronDown, LogOut, User, LayoutDashboard, Menu, X } from "luci
 import { userLogout } from "../../redux/slices/authSlice.js"
 import AuthModal from "../auth/PopUp.jsx"
 
-function getInitials(name = "") {
+function getInitials(name) {
+    if (typeof name !== "string") return ""
     return name.split(" ").slice(0, 2).map(w => w[0]?.toUpperCase() || "").join("")
 }
 

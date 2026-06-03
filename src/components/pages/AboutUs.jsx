@@ -36,7 +36,7 @@ function AboutUs() {
         <div className="bg-white">
 
             {/* Hero */}
-            <div className="bg-gray-900 px-20 py-20">
+            <div className="bg-gray-900 px-6 md:px-20 py-12 md:py-20">
                 <p className="text-xs tracking-[0.2em] text-gray-400 uppercase mb-3">Who We Are</p>
                 <h1 className="text-4xl font-semibold text-white leading-tight max-w-xl">
                     Making Property Buying Simple and Transparent
@@ -48,7 +48,7 @@ function AboutUs() {
             </div>
 
             {/* Stats */}
-            <div className="px-20 py-16 border-b border-gray-100">
+            <div className="px-6 md:px-20 py-12 md:py-16 border-b border-gray-100">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                     {stats.map(({ icon: Icon, value, label }) => (
                         <div key={label} className="flex flex-col items-start gap-3">
@@ -63,7 +63,7 @@ function AboutUs() {
             </div>
 
             {/* Our Story */}
-            <div className="px-20 py-16 border-b border-gray-100">
+            <div className="px-6 md:px-20 py-12 md:py-16 border-b border-gray-100">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                     <div>
                         <p className="text-xs tracking-[0.2em] text-blue-600 uppercase font-semibold mb-3">Our Story</p>
@@ -91,7 +91,7 @@ function AboutUs() {
             </div>
 
             {/* Happy Customers */}
-            <div className="px-20 py-16">
+            <div className="px-6 md:px-20 py-12 md:py-16">
                 <p className="text-xs tracking-[0.2em] text-blue-600 uppercase font-semibold mb-3">Reviews</p>
                 <h2 className="text-2xl font-semibold text-gray-900 mb-10">What our customers say</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

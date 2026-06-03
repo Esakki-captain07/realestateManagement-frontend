@@ -45,7 +45,7 @@ function Home() {
             {/* HERO */}
             <div className="relative w-full pb-16">
 
-                <div className="relative w-full h-[88vh] overflow-hidden">
+                <div className="relative w-full h-[60vh] md:h-[88vh] overflow-hidden">
                     <img
                         src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600"
                         alt="hero"
@@ -87,7 +87,7 @@ function Home() {
                 </div>
 
                 {/* SEARCH BAR */}
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl bg-white rounded-2xl shadow-2xl px-4 md:px-6 py-4 md:py-5 z-10">
+                <div className="relative mt-6 md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 w-[92%] max-w-5xl bg-white rounded-2xl shadow-2xl px-4 md:px-6 py-4 md:py-5 z-10 mx-auto md:mt-0">
 
                     {/* mobile: stacked */}
                     <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">

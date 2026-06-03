@@ -8,10 +8,10 @@ import {
 } from "lucide-react"
 
 import api
-from "../../service/api.js"
+    from "../../service/api.js"
 
 import SuccessPopup
-from "../auth/SuccessPopup.jsx"
+    from "../auth/SuccessPopup.jsx"
 
 const contactInfo = [
 
@@ -131,7 +131,7 @@ function Contact() {
 
             <div className="
                 bg-gray-900
-                px-20 py-20
+                px-6 md:px-20 py-12 md:py-20
             ">
 
                 <p className="
@@ -173,7 +173,7 @@ function Contact() {
             {/* CONTENT */}
 
             <div className="
-                px-20 py-16
+                px-6 md:px-20 py-12 md:py-16
                 grid grid-cols-1
                 lg:grid-cols-3
                 gap-10
@@ -340,9 +340,7 @@ function Contact() {
 
                                 type="text"
 
-                                placeholder="
-                                    What is this about?
-                                "
+                                placeholder="What is this about?"
 
                                 value={form.subject}
 
@@ -372,9 +370,7 @@ function Contact() {
 
                             <textarea
 
-                                placeholder="
-                                    Write your message here...
-                                "
+                                placeholder="Write your message here..."
 
                                 value={form.message}
 

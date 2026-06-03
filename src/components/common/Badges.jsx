@@ -25,7 +25,7 @@ const badges = [
 
 function Badges() {
   return (
-    <div className="grid grid-cols-4 gap-6 px-20 py-10 border-b border-gray-100">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-6 md:px-20 py-10 border-b border-gray-100">
       {badges.map((badge, i) => (
         <div key={i} className="flex items-start gap-4">
 
